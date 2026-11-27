@@ -1,17 +1,35 @@
- <header class="border-b bg-white">
-        <h1 class="text-3xl font-bold underline text-red-700">
-    Jomel! </h1>
-     <button id="switch" style="background-color:black;
-    color:white; padding:12px 24px; border:none;border-radius:10px;transition:background-color 1s ease;">
-        Switch
-    </button>
-        <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-            <span class="text-lg font-semibold">@Musubi</span>
+<header class="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Jomel Diocades home">JD<span>.</span></a>
 
-            <ul class="flex gap-6">
-                <li><a href="#projects" class="hover:underline">Projects</a></li>
-                <li><a href="#services" class="hover:underline">Services</a></li>
-                <li><a href="#contact" class="hover:underline">Contact Me</a></li>
+        <div class="nav-actions">
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-        </nav>
-    </header>
+            <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+                <span>Dark mode</span>
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const toggle = document.querySelector(".theme-toggle");
+    const root = document.documentElement;
+
+    function updateToggleState() {
+        const isDark = root.classList.contains("dark");
+        toggle?.setAttribute("aria-checked", String(isDark));
+    }
+
+    updateToggleState();
+
+    toggle?.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+        updateToggleState();
+    });
+</script>

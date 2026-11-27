@@ -1,43 +1,47 @@
-<section id="contact" class="bg-blue-50 border border-blue-300 rounded-lg p-6">
-                <h2 class="text-xl font-semibold mb-4 text-blue-800">Let’s build together!</h2>
-                <form class="space-y-4" action="#">
+<section id="contact" class="content-card">
+    <h2>Let’s build together</h2>
+    <form action="api/contact"  method="POST" class="contact-form">
                     <div>
-                        <label for="name" class="block text-sm font-medium mb-1 text-blue-900">Name</label>
+                        <label for="name">Name</label>
                         <input
                             type="text"
                             id="name"
                             name="name"
                             required
-                            class="w-full border border-blue-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                         >
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-medium mb-1 text-blue-900">Email</label>
+                        <label for="email">Email</label>
                         <input
                             type="email"
                             id="email"
                             name="email"
                             required
-                            class="w-full border border-blue-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                         >
                     </div>
 
                     <div>
-                        <label for="message" class="block text-sm font-medium mb-1 text-blue-900">Message</label>
+                        <label for="message">Message</label>
                         <textarea
                             name="message"
                             id="message"
                             rows="4"
                             required
-                            class="w-full border border-blue-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                         ></textarea>
                     </div>
-                    
-                    <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition">
-                        Send Message
-                    </button>
 
-                </form>
-            </section>
-              
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<style>
+    .honeypot {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+</style>

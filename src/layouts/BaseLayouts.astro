@@ -14,11 +14,49 @@ const position = "web developer"
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{name} | {position}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("theme");
+			if (savedTheme === "dark") {
+				document.documentElement.classList.add("dark");
+			}
+		</script>
 	</head>
 	<body>
-		<body style="text-align:center;"></body>
+		<div class="falling-leaves" aria-hidden="true"></div>
 		<Header />
 		<slot />
 		<Footer />
+		<div class="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+			<span class="scroll-progress-fill"></span>
+		</div>
+		<script>
+			const container = document.querySelector(".falling-leaves");
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const scrollProgress = document.querySelector(".scroll-progress");
+			const scrollProgressFill = document.querySelector(".scroll-progress-fill");
+			const updateScrollProgress = () => {
+				const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+				const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) * 100 : 0;
+				scrollProgressFill?.setAttribute("style", `width: ${progress}%`);
+				scrollProgress?.setAttribute("aria-valuenow", String(Math.round(progress)));
+			};
+
+			window.addEventListener("scroll", updateScrollProgress, { passive: true });
+			window.addEventListener("resize", updateScrollProgress);
+			updateScrollProgress();
+
+			if (container && !reduceMotion) {
+				for (let index = 0; index < 5; index++) {
+					const leaf = document.createElement("span");
+					leaf.className = "leaf";
+					leaf.style.setProperty("--left", `${(index * 37 + 11) % 100}%`);
+					leaf.style.setProperty("--delay", `${-(index * 1.37)}s`);
+					leaf.style.setProperty("--duration", `${10 + (index % 6)}s`);
+					leaf.style.setProperty("--drift", `${-70 + (index % 5) * 35}px`);
+					leaf.style.setProperty("--size", `${8 + (index % 4) * 2}px`);
+					container.appendChild(leaf);
+				}
+			}
+		</script>
 	</body>
 </html>
